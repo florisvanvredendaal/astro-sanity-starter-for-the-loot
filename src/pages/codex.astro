@@ -1,0 +1,292 @@
+---
+import Layout from '@layouts/Layout.astro';
+
+const faqItems = [
+    {
+        id: 'dofollow',
+        q: 'Are the links do-follow?',
+        answer: 'Yes',
+        body: `Every link we place is do-follow by default — that's the whole point of buying a backlink. If you have a specific reason to want a no-follow link (some niches, like gambling or finance, occasionally require it), let us know in the briefing and we'll arrange it.`
+    },
+    {
+        id: 'sponsored',
+        q: 'Are the posts marked as "sponsored" or "paid partnership"?',
+        answer: 'No',
+        body: `We place editorial content that reads like a regular post on the publisher's site. No "sponsored" disclaimer, no "advertorial" label, no <code class="px-1 py-0.5 rounded bg-base-200 text-sm">rel="sponsored"</code> or <code class="px-1 py-0.5 rounded bg-base-200 text-sm">rel="ugc"</code> attribute on the link. The placements look and behave like any other article on the publisher's site, because that's what gets indexed and passes link equity properly.`
+    },
+    {
+        id: 'permanent',
+        q: 'Are the links permanent?',
+        answer: 'Yes',
+        body: `Once placed, your article and your backlink stay live indefinitely. We only work with publishers who keep their content up long-term — no removal after 6 or 12 months. We monitor placements, and in the rare event a publisher takes a post down, <strong>we replace it for free</strong> on a comparable site.`
+    },
+    {
+        id: 'example',
+        q: 'Can I see an example?',
+        answer: 'Of course',
+        body: `Here are a few live placements from our network:
+            <ul class="list-disc list-inside mt-3 space-y-1.5">
+                <li><strong>[Example placement #1]</strong> — niche: [niche]</li>
+                <li><strong>[Example placement #2]</strong> — niche: [niche]</li>
+                <li><strong>[Example placement #3]</strong> — niche: [niche]</li>
+            </ul>
+            <p class="mt-3">If you want to see something specific to your niche before booking, mention it in the briefing — we'll send a tailored example with the proposal.</p>`
+    },
+    {
+        id: 'content',
+        q: 'What kind of content do you write?',
+        answer: null,
+        body: `<p>High-quality articles between <strong>800–1,500 words</strong>, written by native (or near-native) writers in the language of the publisher. Each piece is genuinely useful to the publisher's audience — because that's what gets it accepted, and what keeps it live for the long haul.</p>
+            <p class="mt-3">You can:</p>
+            <ul class="list-disc list-inside mt-2 space-y-1.5">
+                <li><strong>Let us pick the angle</strong> — we'll suggest one based on your URL and the publisher</li>
+                <li><strong>Send your own briefing</strong> with topic, angle, references, anchor text — we write to your spec</li>
+                <li><strong>Send a finished draft</strong> if you already have one — we'll review for fit and adjust if needed</li>
+            </ul>`
+    },
+    {
+        id: 'niches',
+        q: 'Do you accept all niches?',
+        answer: null,
+        body: `<p>Most. Our publishers are strong in tech, SaaS, finance, ecommerce, lifestyle, travel, B2B, marketing, and many adjacent areas.</p>
+            <p class="mt-3">We're more selective with:</p>
+            <ul class="list-disc list-inside mt-2 space-y-1.5">
+                <li><strong>iGaming / casino / betting</strong> — yes, with specific publishers and pricing</li>
+                <li><strong>CBD / cannabis</strong> — case-by-case</li>
+                <li><strong>Adult</strong> — no</li>
+                <li><strong>Crypto</strong> — yes, but with restrictions on some publishers</li>
+                <li><strong>Pharma / supplements</strong> — case-by-case</li>
+            </ul>
+            <p class="mt-3">If your niche is sensitive, mention it in the briefing and we'll flag any limitations upfront — instead of after we've sent you a list you can't use.</p>`
+    },
+    {
+        id: 'timing',
+        q: 'How long does it take?',
+        answer: null,
+        body: `<ul class="list-disc list-inside space-y-1.5">
+                <li><strong>Proposal:</strong> within 2 working days of receiving your complete briefing</li>
+                <li><strong>Content + placement:</strong> typically 2–4 weeks from your approval, depending on the publisher's editorial calendar</li>
+            </ul>
+            <p class="mt-3">We keep you posted at every step, with the live URL in your inbox the moment it goes up.</p>`
+    },
+    {
+        id: 'payment',
+        q: 'How does payment work?',
+        answer: null,
+        body: `<p><strong>50% upfront</strong> after you approve the proposal. <strong>50% when the link is live and indexed.</strong> We send a proper invoice (with VAT where applicable). We accept bank transfer, PayPal, and Stripe.</p>
+            <p class="mt-3">For larger orders or ongoing partnerships, we're happy to talk about different terms — just ask.</p>`
+    },
+    {
+        id: 'languages',
+        q: 'Which languages do you cover?',
+        answer: null,
+        body: `English, Dutch, German, French, Spanish, Italian, and Portuguese as standard. Other languages on request — we work with a vetted network of writers across most European and several non-European markets.`
+    },
+    {
+        id: 'anchors',
+        q: 'Do you do anchor text the way I want it?',
+        answer: 'Yes',
+        body: `<p>Send us:</p>
+            <ul class="list-disc list-inside mt-2 space-y-1.5">
+                <li><strong>Exact match anchors</strong> — we'll use them</li>
+                <li><strong>A list of variants</strong> — we'll mix naturally</li>
+                <li><strong>No preference</strong> — we'll choose what fits the article and reads well</li>
+            </ul>
+            <p class="mt-3">We'll never publish without confirming anchors with you first.</p>`
+    }
+];
+
+const briefingRows = [
+    { what: 'Budget', why: 'So we filter publishers within range. (We always ask this first — see below.)' },
+    { what: 'Target URLs', why: 'The page(s) you want backlinks pointing to.' },
+    { what: 'Anchor text', why: 'Exact anchors, a list to mix from, or "you decide".' },
+    { what: 'Niche / topic', why: "What's your business? Who's the audience?" },
+    { what: 'Languages / countries', why: 'Which markets matter to you?' },
+    { what: 'Quantity', why: 'One link, ten, ongoing?' },
+    { what: 'Specific ideas', why: 'Optional: topic, angle, competitor article, draft. Send it if you have it.' }
+];
+---
+
+<Layout
+    title="The Captain's Codex"
+    description="Everything you need to know before working with The Loot Company — the questions we get most, answered."
+>
+    <!-- ============== HERO ============== -->
+    <section class="w-full px-3 py-16 sm:px-6 sm:py-24">
+        <div class="relative mx-auto max-w-4xl text-center">
+            <div class="inline-flex items-center gap-3 mb-6">
+                <span class="h-px w-8 bg-primary"></span>
+                <span class="text-xs font-bold tracking-[0.18em] uppercase text-primary">Read this before you set sail</span>
+                <span class="h-px w-8 bg-primary"></span>
+            </div>
+            <h1 class="text-5xl font-black sm:text-7xl text-balance leading-[1.05]">
+                The Captain's <span class="italic text-primary">Codex</span>
+            </h1>
+            <p class="mt-8 text-lg sm:text-xl max-w-2xl mx-auto opacity-80 text-balance">
+                Everything you need to know before working with us. The questions we get most — answered, so you can decide if we're the right crew before sending your first message.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4 mt-10">
+                <a href="https://form.typeform.com/to/AhrvBOSq" class="btn btn-primary">🧭 Send your briefing</a>
+                <a href="#dofollow" class="btn btn-ghost">Jump to FAQ ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== QUICK NAV ============== -->
+    <section class="w-full px-3 sm:px-6">
+        <div class="relative mx-auto max-w-5xl">
+            <div class="rounded-box border border-base-200 bg-base-200/40 p-6 sm:p-8">
+                <div class="text-xs font-bold tracking-[0.16em] uppercase mb-4 opacity-70">⚓ Jump to</div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-sm">
+                    <li><a href="#process" class="hover:text-primary hover:underline underline-offset-4">How it works</a></li>
+                    <li><a href="#dofollow" class="hover:text-primary hover:underline underline-offset-4">Are links do-follow?</a></li>
+                    <li><a href="#sponsored" class="hover:text-primary hover:underline underline-offset-4">Sponsored disclaimer?</a></li>
+                    <li><a href="#permanent" class="hover:text-primary hover:underline underline-offset-4">Are links permanent?</a></li>
+                    <li><a href="#example" class="hover:text-primary hover:underline underline-offset-4">Can I see examples?</a></li>
+                    <li><a href="#content" class="hover:text-primary hover:underline underline-offset-4">What kind of content?</a></li>
+                    <li><a href="#niches" class="hover:text-primary hover:underline underline-offset-4">Which niches?</a></li>
+                    <li><a href="#timing" class="hover:text-primary hover:underline underline-offset-4">How long does it take?</a></li>
+                    <li><a href="#payment" class="hover:text-primary hover:underline underline-offset-4">Payment terms</a></li>
+                    <li><a href="#languages" class="hover:text-primary hover:underline underline-offset-4">Languages</a></li>
+                    <li><a href="#anchors" class="hover:text-primary hover:underline underline-offset-4">Anchor text</a></li>
+                    <li><a href="#briefing" class="hover:text-primary hover:underline underline-offset-4">The briefing</a></li>
+                    <li><a href="#budget" class="hover:text-primary hover:underline underline-offset-4">Why we ask budget first</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== HOW IT WORKS ============== -->
+    <section id="process" class="w-full px-3 py-16 sm:px-6 sm:py-24 scroll-mt-8">
+        <div class="relative mx-auto max-w-4xl">
+            <h2 class="text-4xl sm:text-5xl font-black mb-4 flex items-baseline gap-3">
+                <span>⚓</span><span>How it works</span>
+            </h2>
+            <p class="text-lg opacity-80 max-w-2xl mb-10">
+                Four steps from inquiry to live link. The whole process is designed around minimising back-and-forth — yours and ours.
+            </p>
+            <ol class="grid gap-5">
+                <li class="relative pl-20 pr-6 py-6 rounded-box border border-base-200 bg-base-200/40">
+                    <span class="absolute top-6 left-6 w-10 h-10 rounded-full bg-neutral text-primary font-black text-lg grid place-items-center">1</span>
+                    <strong class="block text-lg mb-1">Tell us what you need</strong>
+                    <span class="opacity-80">Send your briefing through <a href="https://form.typeform.com/to/AhrvBOSq" class="text-primary underline underline-offset-4 hover:no-underline">our form</a>, including your budget. We always ask budget first — saves us both a lot of back-and-forth.</span>
+                </li>
+                <li class="relative pl-20 pr-6 py-6 rounded-box border border-base-200 bg-base-200/40">
+                    <span class="absolute top-6 left-6 w-10 h-10 rounded-full bg-neutral text-primary font-black text-lg grid place-items-center">2</span>
+                    <strong class="block text-lg mb-1">We send a curated proposal</strong>
+                    <span class="opacity-80">Publishers that fit your niche, language, and budget — with all the metrics you'd want (DR, traffic, country, link type, price).</span>
+                </li>
+                <li class="relative pl-20 pr-6 py-6 rounded-box border border-base-200 bg-base-200/40">
+                    <span class="absolute top-6 left-6 w-10 h-10 rounded-full bg-neutral text-primary font-black text-lg grid place-items-center">3</span>
+                    <strong class="block text-lg mb-1">You pick. We deliver.</strong>
+                    <span class="opacity-80">You approve the sites and anchors. We write the content, handle the publisher, and send you the live URL.</span>
+                </li>
+                <li class="relative pl-20 pr-6 py-6 rounded-box border border-base-200 bg-base-200/40">
+                    <span class="absolute top-6 left-6 w-10 h-10 rounded-full bg-neutral text-primary font-black text-lg grid place-items-center">4</span>
+                    <strong class="block text-lg mb-1">Permanent placements</strong>
+                    <span class="opacity-80">No surprises. No "sponsored" tags. Real editorial links — and we monitor them so they stay live.</span>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ============== FAQ ============== -->
+    <section class="w-full px-3 py-16 sm:px-6 sm:py-24 bg-base-200/30">
+        <div class="relative mx-auto max-w-3xl">
+            <h2 class="text-4xl sm:text-5xl font-black mb-4 flex items-baseline gap-3">
+                <span>🔥</span><span>The questions we get most</span>
+            </h2>
+            <p class="text-lg opacity-80 mb-10">
+                Save us both an email — most of what we get asked is answered below.
+            </p>
+            <div class="divide-y divide-base-300/60">
+                {faqItems.map((item) => (
+                    <div id={item.id} class="py-7 scroll-mt-8">
+                        <h3 class="text-2xl font-black mb-3 flex items-start gap-3">
+                            <span class="text-primary mt-1.5">◆</span>
+                            <span>{item.q}</span>
+                        </h3>
+                        <div class="pl-7 space-y-1">
+                            {item.answer && (
+                                <p class="font-black text-primary text-lg mb-1">{item.answer}.</p>
+                            )}
+                            <div set:html={item.body} class="opacity-90 leading-relaxed" />
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== BRIEFING ============== -->
+    <section id="briefing" class="w-full px-3 py-16 sm:px-6 sm:py-24 scroll-mt-8">
+        <div class="relative mx-auto max-w-4xl">
+            <h2 class="text-4xl sm:text-5xl font-black mb-4 flex items-baseline gap-3">
+                <span>🗺️</span><span>What we need: the briefing</span>
+            </h2>
+            <p class="text-lg opacity-80 max-w-2xl mb-8">
+                The single fastest way to get great links is to send us a complete brief from day one. The more we know upfront, the fewer emails we both have to send.
+            </p>
+
+            <div class="rounded-box border border-base-200 overflow-hidden bg-base-100">
+                <table class="w-full">
+                    <tbody>
+                        {briefingRows.map((row, idx) => (
+                            <tr class={idx !== briefingRows.length - 1 ? 'border-b border-base-200' : ''}>
+                                <th class="text-left p-5 font-black w-1/3 bg-base-200/50 align-top">{row.what}</th>
+                                <td class="p-5 opacity-80 align-top">{row.why}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-2xl font-black mt-12 mb-3">Got a specific idea for the article?</h3>
+            <p class="text-lg opacity-90">
+                If you have a topic in mind, an angle you want to take, a competitor article you want to outrank, or a draft already written — <strong>send it with the briefing.</strong> Our writers work from your input, so the more context we get, the closer the result will be to what you imagined.
+            </p>
+            <p class="text-lg opacity-90 mt-3">
+                The fastest way to send all of this: <a href="https://form.typeform.com/to/AhrvBOSq" class="text-primary underline underline-offset-4 hover:no-underline font-bold">our briefing form</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============== BUDGET CALLOUT ============== -->
+    <section id="budget" class="w-full px-3 sm:px-6 scroll-mt-8">
+        <div class="relative mx-auto max-w-4xl">
+            <div class="rounded-box bg-neutral text-neutral-content p-10 sm:p-14 relative overflow-hidden">
+                <div class="absolute -top-6 -right-4 text-[200px] opacity-[0.06] rotate-12 select-none pointer-events-none">💰</div>
+                <h3 class="text-3xl sm:text-4xl font-black mb-4 text-primary relative">Why we ask for your budget first</h3>
+                <p class="text-lg opacity-90 mb-4 relative max-w-2xl">
+                    Honest answer: we get a lot of inquiries. Asking for budget first isn't a sales tactic — it's the fastest way to make sure we don't waste your time (or ours) sending you a proposal full of sites that are out of range, or missing publishers you'd love.
+                </p>
+                <p class="text-lg opacity-90 mb-3 relative">A clear budget upfront earns you:</p>
+                <ul class="list-disc list-inside space-y-2 opacity-90 relative mb-4">
+                    <li><strong class="text-primary">A faster proposal</strong> — 2 days instead of a week of back-and-forth</li>
+                    <li><strong class="text-primary">A better proposal</strong> — we know what to filter for</li>
+                    <li><strong class="text-primary">A more useful proposal</strong> — we can suggest a smarter mix at your level</li>
+                </ul>
+                <p class="text-lg opacity-90 relative">
+                    If you're not sure what a realistic budget looks like for your niche, just say so in the briefing. We'll come back with options at different price points so you can decide.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== FINAL CTA ============== -->
+    <section class="w-full px-3 py-20 sm:px-6 sm:py-28 text-center">
+        <div class="relative mx-auto max-w-3xl">
+            <h2 class="text-4xl sm:text-5xl font-black mb-4 flex items-baseline justify-center gap-3">
+                <span>🧭</span><span>Ready to grab your loot?</span>
+            </h2>
+            <p class="text-lg sm:text-xl opacity-80 max-w-xl mx-auto mb-8">
+                Send your briefing and we'll come back within 2 working days with a curated proposal.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://form.typeform.com/to/AhrvBOSq" class="btn btn-primary btn-lg">Send your briefing →</a>
+                <a href="mailto:info@thelootcompany.com" class="btn btn-ghost btn-lg">Email us</a>
+            </div>
+            <p class="mt-12 italic opacity-60">Fair winds, and happy hunting. 🏴‍☠</p>
+        </div>
+    </section>
+</Layout>
